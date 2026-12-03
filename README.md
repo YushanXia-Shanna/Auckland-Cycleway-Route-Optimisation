@@ -60,6 +60,8 @@ An independent GIS-based spatial analysis project integrating terrain suitabilit
 
 **Data Collection → Spatial Preprocessing → Terrain Analysis → Road Suitability → Service Accessibility → Weighted Modelling → Network Connectivity → Route Optimisation**
 
+---
+
 ## GIS Methodology & Visualisations
 
 ### 1. Study Area & Existing Infrastructure
@@ -69,11 +71,11 @@ Defined the study boundary using LINZ locality data and prepared the existing ro
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="./images/Study%20area.png" width="330" alt="Study area">
+      <img src="./images/Study%20area.jpg" width="330" alt="Study area">
       <br><b>Study Area</b>
     </td>
     <td align="center" width="50%">
-      <img src="./images/existing%20cycle%20network.png" width="330" alt="Existing cycle network">
+      <img src="./images/existing%20cycle%20network.jpg" width="330" alt="Existing cycle network">
       <br><b>Existing Cycling Infrastructure</b>
     </td>
   </tr>
@@ -93,11 +95,11 @@ Processed a 25 m Digital Elevation Model and integrated slope classifications wi
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="./images/slope%20analysis.png" width="400" alt="Slope analysis">
+      <img src="./images/slope%20analysis.jpg" width="400" alt="Slope analysis">
       <br><b>DEM-Based Slope Classification</b>
     </td>
     <td align="center" width="50%">
-      <img src="./images/slope%20with%20road.png" width="400" alt="Road suitability">
+      <img src="./images/slope%20with%20road.jpg" width="400" alt="Road suitability">
       <br><b>Road Suitability Analysis</b>
     </td>
   </tr>
@@ -114,7 +116,7 @@ Applied spatial constraints and proximity analysis to evaluate road suitability 
       <br><b>Railway & Road Safety Constraints</b>
     </td>
     <td align="center" width="50%">
-      <img src="./images/OpenSpace.png" width="400" alt="Public amenities">
+      <img src="./images/OpenSpace.jpg" width="400" alt="Public amenities">
       <br><b>Public Amenities Distribution</b>
     </td>
   </tr>
@@ -134,14 +136,16 @@ Developed a weighted spatial decision model to evaluate the relative accessibili
 
 **Composite Accessibility Model**
 
-S = 0.40T + 0.30G + 0.15P + 0.15B
+> S = 0.40T + 0.30G + 0.15P + 0.15B
+
+Where T represents towns and villages, G represents public open spaces, P represents public toilets, and B represents bus stops.
 
 The weighted model prioritises road segments offering stronger access to essential services.
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="./images/services%20analysis.png" width="330" alt="Weighted accessibility analysis">
+      <img src="./images/services%20analysis.jpg" width="330" alt="Weighted accessibility analysis">
       <br><b>Weighted Service Accessibility</b>
     </td>
     <td align="center" width="50%">
