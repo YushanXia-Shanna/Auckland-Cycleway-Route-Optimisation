@@ -211,21 +211,17 @@ The analytical framework can be adapted to:
 | Logistics | Network accessibility and route suitability |
 | Geospatial Consulting | Spatial decision support and multi-criteria modelling |
 
-## Project Documentation
+## Project Resources
 
-- Technical Research Report — to be added
-- Academic Research Poster — to be added
 - [Full GIS Map Collection](./images/)
+
+The full technical report and academic research poster are available upon request.
 
 ---
 
 ## Author
 
 **Shanna Xia**
-
-Postgraduate Diploma in Arts (Geospatial Science) — Distinction
-
-Massey University, New Zealand
 
 ---
 
