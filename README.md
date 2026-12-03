@@ -6,10 +6,12 @@
 ![Spatial Analysis](https://img.shields.io/badge/Spatial-Analysis-green)
 ![MCDA](https://img.shields.io/badge/MCDA-Modelling-orange)
 ![Terrain Analysis](https://img.shields.io/badge/Terrain-Analysis-brown)
+![Network Analysis](https://img.shields.io/badge/Network-Analysis-purple)
+![New Zealand](https://img.shields.io/badge/Location-New%20Zealand-blue)
 
 ## Project Overview
 
-A GIS-based route optimisation project integrating terrain analysis, road network connectivity, service accessibility and multi-criteria decision analysis to identify a suitable long-distance cycling corridor in northern Auckland, New Zealand.
+An independent GIS-based spatial analysis project integrating terrain suitability, road network connectivity, public service accessibility and multi-criteria decision analysis (MCDA) to identify a suitable long-distance cycling corridor between Albany and Wellsford, Auckland, New Zealand.
 
 **Massey University | Geospatial Science | 2025**
 
@@ -17,79 +19,201 @@ A GIS-based route optimisation project integrating terrain analysis, road networ
 
 | Indicator | Result |
 |---|---:|
-| Recommended Cycling Route | **76 km** |
-| Reference Cycling Time | **4.5 hours** |
-| DEM Resolution | **25 m** |
+| Recommended Cycling Route | **Approximately 76 km** |
+| Reference Cycling Time | **4.5 hours (Google Maps estimate)** |
+| DEM Spatial Resolution | **25 m** |
 | Preferred Slope Gradient | **0–3.5%** |
+| Maximum Screening Gradient | **7%** |
+| Railway Exclusion Buffer | **5 m** |
 | Weighted Accessibility Criteria | **4** |
+
+## Final Recommended Cycling Route
+
+**Albany → Orewa → Warkworth → Wellsford**
+
+<p align="center">
+  <img src="./images/Result.png" width="420" alt="Final recommended cycling route">
+</p>
+
+<p align="center">
+  <em>Recommended cycling corridor integrating terrain suitability, service accessibility and road network analysis.</em>
+</p>
+
+---
 
 ## Technical Skills
 
-- ArcGIS Pro
-- Raster and Vector Data Processing
-- DEM and Terrain Analysis
-- Spatial Overlay and Buffer Analysis
-- Multi-Criteria Decision Analysis (MCDA)
-- Weighted Accessibility Modelling
-- Network Connectivity Analysis
-- Impedance Modelling and Route Optimisation
-- Cartography and Spatial Visualisation
+| Technical Area | Methods and Tools |
+|---|---|
+| GIS Software | ArcGIS Pro |
+| Data Processing | Clip, Dissolve, Attribute Selection |
+| Raster Analysis | DEM Processing, Slope Classification |
+| Vector Analysis | Road Network and Spatial Overlay |
+| Proximity Analysis | Multi-Distance Buffer Analysis |
+| Decision Modelling | Multi-Criteria Decision Analysis (MCDA) |
+| Accessibility Analysis | Weighted Service Accessibility |
+| Network Analysis | Node Frequency and Connectivity |
+| Route Optimisation | Customised Impedance Modelling |
+| Visualisation | Thematic Mapping and Cartography |
 
-## GIS Methodology
+## GIS Analysis Workflow
 
-### Terrain & Road Suitability
+**Data Collection → Spatial Preprocessing → Terrain Analysis → Road Suitability → Service Accessibility → Weighted Modelling → Network Connectivity → Route Optimisation**
 
-- DEM processing and slope classification.
-- Road network and terrain integration.
-- Spatial constraint and road suitability assessment.
+## GIS Methodology & Visualisations
 
-### Weighted Accessibility Modelling
+### 1. Study Area & Existing Infrastructure
 
-| Criterion | Buffer Distance | Weight |
+Defined the study boundary using LINZ locality data and prepared the existing road and cycling infrastructure datasets.
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./images/Study%20area.png" width="330" alt="Study area">
+      <br><b>Study Area</b>
+    </td>
+    <td align="center" width="50%">
+      <img src="./images/existing%20cycle%20network.png" width="330" alt="Existing cycle network">
+      <br><b>Existing Cycling Infrastructure</b>
+    </td>
+  </tr>
+</table>
+
+### 2. Terrain & Road Suitability
+
+Processed a 25 m Digital Elevation Model and integrated slope classifications with road network data to identify suitable candidate road segments.
+
+| Slope Gradient | Cycling Suitability |
+|---|---|
+| 0–3.5% | Preferred |
+| 3.5–5% | Suitable for shorter sections |
+| 5–7% | Challenging |
+| Greater than 7% | Excluded |
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./images/slope%20analysis.png" width="400" alt="Slope analysis">
+      <br><b>DEM-Based Slope Classification</b>
+    </td>
+    <td align="center" width="50%">
+      <img src="./images/slope%20with%20road.png" width="400" alt="Road suitability">
+      <br><b>Road Suitability Analysis</b>
+    </td>
+  </tr>
+</table>
+
+### 3. Road Safety & Public Service Accessibility
+
+Applied spatial constraints and proximity analysis to evaluate road suitability and access to essential public services.
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./images/Railway%20and%20Road%20Safety.png" width="330" alt="Road safety analysis">
+      <br><b>Railway & Road Safety Constraints</b>
+    </td>
+    <td align="center" width="50%">
+      <img src="./images/OpenSpace.png" width="400" alt="Public amenities">
+      <br><b>Public Amenities Distribution</b>
+    </td>
+  </tr>
+</table>
+
+### 4. Multi-Criteria Weighted Accessibility Modelling
+
+Developed a weighted spatial decision model to evaluate the relative accessibility of essential public services.
+
+| Accessibility Criterion | Buffer Distance | Weight |
 |---|---:|---:|
 | Towns and Villages | 2 km | 40% |
 | Public Open Spaces | 2 km | 30% |
 | Public Toilets | 1 km | 15% |
 | Bus Stops | 1 km | 15% |
+| **Total** | | **100%** |
 
 **Composite Accessibility Model**
 
 S = 0.40T + 0.30G + 0.15P + 0.15B
 
-### Network Analysis & Route Optimisation
+The weighted model prioritises road segments offering stronger access to essential services.
 
-- Node frequency and connectivity assessment.
-- Customised impedance modelling.
-- Alternative route comparison.
-- Recommended cycling corridor identification.
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./images/services%20analysis.png" width="330" alt="Weighted accessibility analysis">
+      <br><b>Weighted Service Accessibility</b>
+    </td>
+    <td align="center" width="50%">
+      <img src="./images/weighted%20road%20analysis.png" width="330" alt="Network connectivity analysis">
+      <br><b>Network Connectivity Analysis</b>
+    </td>
+  </tr>
+</table>
 
-## Project Visualisations
+### 5. Integrated GIS Analysis & Route Optimisation
 
-### Study Area
+Integrated terrain suitability, weighted service accessibility, network connectivity and road classification to evaluate candidate cycling corridors.
 
-### Terrain & Slope Analysis
+- Multi-layer spatial overlay
+- Node frequency analysis
+- Road classification and impedance modelling
+- Route suitability assessment
+- Final corridor identification
 
-### Road Suitability Analysis
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./images/network%20connectivity.png" width="330" alt="Integrated GIS analysis">
+      <br><b>Integrated Multi-Criteria Spatial Analysis</b>
+    </td>
+    <td align="center" width="50%">
+      <img src="./images/GIS%20analysis.png" width="330" alt="Route optimisation">
+      <br><b>Route Optimisation & Spatial Overlay</b>
+    </td>
+  </tr>
+</table>
 
-### Public Service Accessibility
+---
 
-### Integrated GIS Analysis
+## Data Sources
 
-### Final Recommended Route
+| Organisation | Spatial Dataset |
+|---|---|
+| Land Information New Zealand (LINZ) | Road Geometry, Road Addressing, Suburb Locality |
+| Manaaki Whenua – Landcare Research | North Island 25 m DEM |
+| Auckland Transport | Cycle Facility Network |
+| Auckland Council | Park Asset Location |
+| OpenStreetMap | Roads, Buildings, Public Amenities and Land Features |
+
+## Project Outcomes
+
+- Identified an approximately 76 km recommended cycling corridor.
+- Developed a multi-criteria spatial decision-making framework.
+- Integrated multiple raster and vector datasets.
+- Evaluated terrain, accessibility and potential network discontinuities.
+- Produced thematic maps and spatial planning recommendations.
 
 ## Industry Applications
 
-- Transport and infrastructure planning
-- Agricultural and farm accessibility modelling
-- Terrain and land suitability assessment
-- Environmental and land management
-- Logistics and route optimisation
-- Geospatial decision support
+The analytical framework can be adapted to:
+
+| Industry | Potential Application |
+|---|---|
+| Agriculture | Farm accessibility and operational route planning |
+| Transport | Route optimisation and infrastructure planning |
+| Environmental Management | Terrain and land suitability assessment |
+| Infrastructure | Corridor selection and spatial constraint analysis |
+| Logistics | Network accessibility and route suitability |
+| Geospatial Consulting | Spatial decision support and multi-criteria modelling |
 
 ## Project Documentation
 
-- Technical Research Report
-- Academic Research Poster
+- Technical Research Report — to be added
+- Academic Research Poster — to be added
+- [Full GIS Map Collection](./images/)
+
+---
 
 ## Author
 
